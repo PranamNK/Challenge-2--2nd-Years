@@ -1,0 +1,6 @@
+clue1=385
+clue2=4
+clue3=5
+<hex_of_clue1>=<181>
+<clue2_repeated_clue3_times>=<44444>
+final=181-4444444

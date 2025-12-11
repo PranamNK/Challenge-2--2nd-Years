@@ -1,0 +1,8 @@
+#Problem-1
+    This problem uses a 2D grid of characters, where each row has a simple instruction: 'L' means rotate the row to the left, and 'R' means rotate it to the right. After rotating all the rows as instructed, we pick the middle row of the grid (the one in the center). Clue 1 is calculated by adding up the ASCII values of all the characters in this middle row. To make it more interesting, we also convert this total into a hexadecimal number. The code goes through the grid, applies each rotation, sums up the values for the middle row, converts it to hex, and then shows both the decimal and hexadecimal results for Clue 1.
+
+#Problem-2
+    A string is first flipped backwards. Then, we skip every third character, basically removing them from the string. After that, we shift each of the remaining characters a little forward in the ASCII table, which changes them to new characters. Finally, we take a look at this transformed string and count how many vowels it has. That count is what we call Clue 2. 
+
+#Problrm-3
+    In the list of numbers each number goes through a series of “state changes” based on certain rules. Think of each number as moving through different stages, like levels in a game, depending on whether it meets certain conditions. Each number keeps transitioning until it either reaches a special state called DONE or can’t move any further. At the end, we count how many numbers successfully reach the DONE state, and that count becomes Clue 3. 

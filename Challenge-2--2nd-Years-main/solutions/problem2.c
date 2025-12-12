@@ -13,13 +13,32 @@ static int is_vowel(char c){ c=tolower((unsigned char)c); return c=='a'||c=='e'|
 int main(){
     FILE *f=open_paths_r("inputs/input2.txt","Challenge-2--2nd-Years-main/inputs/input2.txt","C:/Users/shrey/OneDrive/Documents/Challenge-2--2nd-Years-main/Challenge-2--2nd-Years-main/inputs/input2.txt");
     if(!f) return 1;
-    fseek(f,0,SEEK_END); long len=ftell(f); rewind(f); if(len<0) len=0;
-    char *buf=malloc((size_t)len+1); long n=fread(buf,1,(size_t)len,f); buf[n]=0; fclose(f);
-    char *rev=malloc(n+1); for(long i=0;i<n;i++) rev[i]=buf[n-1-i]; rev[n]=0;
-    char *filt=malloc(n+1); long fi=0; for(long i=0;i<n;i++) if((i+1)%3!=0) filt[fi++]=rev[i];
-    for(long i=0;i<fi;i++) filt[i]=(char)((unsigned char)filt[i]+2);
-    long clue2=0; for(long i=0;i<fi;i++) if(is_vowel(filt[i])) clue2++;
-    printf("%ld\n",clue2);
+    char line[4096];
+    size_t cap = 8192, len = 0;
+    char *buf = malloc(cap);
+    while (fgets(line, sizeof(line), f)) {
+        size_t L = strcspn(line, "\r\n");
+        if (len + L >= cap) { cap *= 2; buf = realloc(buf, cap); }
+        memcpy(buf + len, line, L);
+        len += L;
+    }
+    fclose(f);
+    buf[len] = '\0';
+
+    char *rev = malloc(len + 1);
+    for (size_t i = 0; i < len; ++i) rev[i] = buf[len - 1 - i];
+    rev[len] = '\0';
+
+    char *filt = malloc(len + 1);
+    size_t fi = 0;
+    for (size_t i = 0; i < len; ++i) if ((i + 1) % 3 != 0) filt[fi++] = rev[i];
+    for (size_t i = 0; i < fi; ++i) filt[i] = (char)((unsigned char)filt[i] + 2);
+
+    long clue2 = 0;
+    for (size_t i = 0; i < fi; ++i) if (is_vowel(filt[i])) clue2++;
+
+    printf("%ld\n", clue2);
+
     free(buf); free(rev); free(filt);
     return 0;
 }
